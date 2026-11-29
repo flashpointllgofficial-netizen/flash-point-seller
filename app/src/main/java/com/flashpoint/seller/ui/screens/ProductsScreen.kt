@@ -58,7 +58,7 @@ fun ProductsScreen(
                 }
             }
         }
-        ExtendedFloatingActionButton(onAdd, Modifier.align(Alignment.BottomEnd).padding(16.dp),
+        ExtendedFloatingActionButton(onClick = onAdd, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
             icon = { Icon(Icons.Default.Add, null) }, text = { Text("Add Product") })
     }
     deleteFor?.let { p ->

@@ -46,7 +46,7 @@ fun CategoriesScreen(s: AppState, onSave: (String?, String) -> Unit, onDelete: (
                 }
             }
         }
-        ExtendedFloatingActionButton({ creating = true }, Modifier.align(Alignment.BottomEnd).padding(16.dp),
+        ExtendedFloatingActionButton(onClick = { creating = true }, modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
             icon = { Icon(Icons.Default.Add, null) }, text = { Text("New category") })
     }
     if (creating || edit != null) {

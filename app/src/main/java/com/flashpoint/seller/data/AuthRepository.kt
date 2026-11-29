@@ -72,12 +72,23 @@ class AuthRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstance()
             override fun onDataChange(s: DataSnapshot) {
                 trySend(SellerProfile(s.s("name"), s.s("email"), s.s("phone"), s.s("address"), s.s("category"),
                     s.s("description"), s.s("openingHours"), s.s("closingHours"), s.child("approved").value == true,
-                    s.s("status").ifBlank { "PENDING" }, s.exists()))
+                    s.s("status").ifBlank { "PENDING" }, s.exists(), s.s("profileImage")))
             }
             override fun onCancelled(e: DatabaseError) { close(e.toException()) }
         }
         ref.addValueEventListener(l)
         awaitClose { ref.removeEventListener(l) }
+    }
+
+    /** Profile picture: visible to customers and delivery partners (the profile is public once approved). */
+    suspend fun setPhoto(uid: String, url: String, publicId: String) {
+        db.getReference("sellers/$uid").updateChildren(mapOf(
+            "profileImage" to url, "profileImagePublicId" to publicId, "updatedAt" to ServerValue.TIMESTAMP)).await()
+    }
+
+    suspend fun removePhoto(uid: String) {
+        db.getReference("sellers/$uid").updateChildren(mapOf(
+            "profileImage" to null, "profileImagePublicId" to null, "updatedAt" to ServerValue.TIMESTAMP)).await()
     }
 
     /** Approval fields are never touched here; the database rules block sellers from changing them. */

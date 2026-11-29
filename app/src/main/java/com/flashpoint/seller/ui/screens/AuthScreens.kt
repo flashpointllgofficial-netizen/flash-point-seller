@@ -17,6 +17,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import com.flashpoint.seller.AppState
+import com.flashpoint.seller.ui.GoogleButton
+import com.flashpoint.seller.ui.OrDivider
 
 @Composable
 fun AuthScreen(
@@ -32,8 +34,15 @@ fun AuthScreen(
     var show by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp).imePadding(),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-        Text(if (register) "Become a seller" else "Seller sign in", style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(16.dp))
+        Text("FLASH POINT Seller", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        Text(if (register) "Become a seller" else "Seller sign in", style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(20.dp))
+
+        // 1st option: Google
+        GoogleButton({ onGoogle(ctx) }, enabled = !s.authLoading)
+        OrDivider()
+
+        // 2nd option: email and password
         if (register) {
             OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Business name") }, singleLine = true)
             Spacer(Modifier.height(8.dp))
@@ -52,10 +61,9 @@ fun AuthScreen(
         Spacer(Modifier.height(16.dp))
         Button({ if (register) onRegister(name, email, phone, password) else onLogin(email, password) },
             Modifier.fillMaxWidth().height(52.dp), enabled = !s.authLoading) {
-            if (s.authLoading) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp) else Text(if (register) "Sign up" else "Sign in")
+            if (s.authLoading) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
+            else Text(if (register) "Continue with email" else "Sign in with email")
         }
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton({ onGoogle(ctx) }, Modifier.fillMaxWidth().height(52.dp), enabled = !s.authLoading) { Text("Continue with Google") }
         TextButton(onSwitch) { Text(if (register) "Already a seller? Sign in" else "New seller? Create an account") }
     }
 }

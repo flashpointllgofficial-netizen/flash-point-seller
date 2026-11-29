@@ -4,7 +4,7 @@ data class SellerProfile(
     val name: String = "", val email: String = "", val phone: String = "", val address: String = "",
     val category: String = "", val description: String = "", val openingHours: String = "",
     val closingHours: String = "", val approved: Boolean = false, val status: String = "PENDING",
-    val exists: Boolean = false,
+    val exists: Boolean = false, val photo: String = "",
 )
 
 data class ImageMeta(val url: String, val publicId: String = "", val width: Int = 0, val height: Int = 0, val bytes: Long = 0)

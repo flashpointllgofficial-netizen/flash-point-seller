@@ -116,6 +116,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         act("Profile updated.") { authRepo.updateProfile(it, p) }
     }
 
+    // --- profile picture
+    fun uploadPhoto(uri: Uri) = act("Profile picture updated.") { uid ->
+        _state.update { it.copy(uploadProgress = 0) }
+        val m = CloudinaryUploader.upload(getApplication(), uri) { p -> _state.update { it.copy(uploadProgress = p) } }
+        authRepo.setPhoto(uid, m.url, m.publicId)
+    }
+
+    fun removePhoto() = act("Profile picture removed.") { authRepo.removePhoto(it) }
+
     // --- categories
     fun saveCategory(id: String?, name: String) = act("Category saved.") { catalog.saveCategory(it, id, name) }
     fun deleteCategory(c: CategoryItem, moveTo: CategoryItem?) = act("Category deleted.") { catalog.deleteCategory(it, c, moveTo) }

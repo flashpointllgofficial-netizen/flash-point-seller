@@ -81,7 +81,7 @@ fun SellerApp(vm: AppViewModel = viewModel()) {
                                 2 -> ProductsScreen(s, { editing = null; editorOpen = true }, { editing = it; editorOpen = true }, vm::setAvailable, vm::deleteProduct)
                                 3 -> CategoriesScreen(s, vm::saveCategory, vm::deleteCategory)
                                 4 -> ReportsScreen(s)
-                                else -> ProfileScreen(s, vm::saveProfile, { showNotifications = true }, { vm.signOut(ctx) })
+                                else -> ProfileScreen(s, vm::saveProfile, { showNotifications = true }, { vm.signOut(ctx) }, vm::uploadPhoto, vm::removePhoto)
                             }
                         }
                     }
